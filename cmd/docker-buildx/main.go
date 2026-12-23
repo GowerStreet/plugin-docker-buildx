@@ -5,6 +5,7 @@ import (
 
 	"codeberg.org/woodpecker-plugins/plugin-docker-buildx/plugin"
 	"github.com/joho/godotenv"
+	"github.com/sirupsen/logrus"
 	"github.com/urfave/cli/v2"
 
 	"github.com/drone-plugins/drone-plugin-lib/errors"
@@ -42,6 +43,11 @@ func main() {
 func run(settings *plugin.Settings) cli.ActionFunc {
 	return func(ctx *cli.Context) error {
 		urfave.LoggingFromContext(ctx)
+
+		if settings.Skipped() {
+			logrus.Infof("skipped: %s exists", settings.SkipFile)
+			return nil
+		}
 
 		plugin := plugin.New(
 			*settings,
