@@ -15,6 +15,12 @@ func settingsFlags(settings *plugin.Settings) []cli.Flag {
 			Destination: &settings.Dryrun,
 		},
 		&cli.StringFlag{
+			Name:        "skip-file",
+			EnvVars:     []string{"PLUGIN_SKIP_FILE"},
+			Usage:       "builds nothing when this file exists",
+			Destination: &settings.SkipFile,
+		},
+		&cli.StringFlag{
 			Name:        "remote.url",
 			EnvVars:     []string{"CI_REMOTE_URL", "DRONE_REMOTE_URL"},
 			Usage:       "sets the git remote url",

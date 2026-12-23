@@ -34,6 +34,7 @@ To mount custom CA certificates, the Woodpecker env var `WOODPECKER_BACKEND_DOCK
 | Settings Name           | Default                       | Description                                        |
 | ----------------------- | ----------------------------- | -------------------------------------------------- |
 | `dry-run`               | `false`                       | disables docker push                               |
+| `skip_file`             | _none_                        | builds nothing when this file exists, so an earlier step can decide |
 | `repo`                  | _none_                        | sets repository name for the image (can be a list) |
 | `username`              | _none_                        | sets username to authenticates with                |
 | `password`              | _none_                        | sets password / token to authenticates with        |

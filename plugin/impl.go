@@ -107,6 +107,7 @@ type Settings struct {
 	DefaultLogin    Login
 	Build           Build
 	Dryrun          bool
+	SkipFile        string // Build nothing when this file exists
 	Cleanup         bool
 	CustomCertStore string // e.g. for "/etc/docker/certs.d/<registry>/ca.crt"
 }
@@ -150,6 +151,15 @@ func (p *Plugin) InitSettings() error {
 	p.settings.Daemon.Registry = p.settings.Logins[0].Registry
 
 	return nil
+}
+
+// Skipped reports whether an earlier step left the skip file to say there is nothing to build.
+func (s Settings) Skipped() bool {
+	if s.SkipFile == "" {
+		return false
+	}
+	_, err := os.Stat(s.SkipFile)
+	return err == nil
 }
 
 // Validate handles the settings validation of the plugin.

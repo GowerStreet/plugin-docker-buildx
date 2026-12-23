@@ -153,3 +153,11 @@ func TestWritesAutoCache(t *testing.T) {
 	assert.False(t, writesAutoCache("pull_request", "main", "main"))
 	assert.False(t, writesAutoCache("pull_request_metadata", "main", "main"))
 }
+
+func TestSkipped(t *testing.T) {
+	file := t.TempDir() + "/.unchanged"
+	assert.False(t, Settings{}.Skipped())
+	assert.False(t, Settings{SkipFile: file}.Skipped())
+	assert.NoError(t, os.WriteFile(file, nil, 0o600))
+	assert.True(t, Settings{SkipFile: file}.Skipped())
+}
